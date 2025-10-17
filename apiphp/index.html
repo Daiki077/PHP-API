@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Sari-Sari Store</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <!-- Header -->
+                <div class="text-center mb-5">
+                    <h1 class="display-4 text-primary">
+                        Sari Saring Filipino Snacks
+                    </h1>
+                    <p class="lead text-muted">Classic Pinoy Snacks - Order Now!</p>
+                </div>
+
+                <!-- Items Section -->
+                <div class="row g-4 mb-4">
+                    <!-- Mang Inasal -->
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center">
+                                <h5 class="card-title text-primary">Mang Inasal</h5>
+                                <p class="card-text text-muted">Classic mang inasal snack</p>
+                                <h4 class="text-danger">₱10.00</h4>
+                                <img src="https://th.bing.com/th/id/R.c301631dddbd1f2434809f628b73d64a?rik=OLryOds%2b4ZUh9A&riu=http%3a%2f%2fnesabel.com%2fcdn%2fshop%2fproducts%2fdownload_1_89446158-8b7b-4fff-820b-dc902528f2b0_1200x1200.jpg%3fv%3d1628562938&ehk=41l4pad%2b6Q8%2fUsBEhFjAGVfTJRxZuad23EhtrtA7sqA%3d&risl=&pid=ImgRaw&r=0" alt="Mang Inasal" class="img-fluid">
+                                <div class="input-group mt-3">
+                                    <span class="input-group-text">Qty:</span>
+                                    <input type="number" class="form-control" id="Manginasal" min="0" max="10" value="0" onchange="calculateTotal()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kobi -->
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center">
+                                <h5 class="card-title text-primary">Kobi</h5>
+                                <p class="card-text text-muted">Crunchy potato snacks</p>
+                                <h4 class="text-danger">₱15.00</h4>
+                                <img src="https://ph-test-11.slatic.net/p/5f36e3a7aa0c4080125845932b43f95a.jpg" alt="Kobi" class="img-fluid">
+                                <div class="input-group mt-3">
+                                    <span class="input-group-text">Qty:</span>
+                                    <input type="number" class="form-control" id="Kobi" min="0" max="10" value="0" onchange="calculateTotal()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kiss -->
+                    <div class="col-md-4">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body text-center">
+                                <h5 class="card-title text-primary">Kiss</h5>
+                                <p class="card-text text-muted">Classic filipino snacks</p>
+                                <h4 class="text-danger">₱25.00</h4>
+                                <img src="https://down-ph.img.susercontent.com/file/sg-11134201-22100-dy5tmowe62ivec" alt="Kiss" class="img-fluid">
+                                <div class="input-group mt-3">
+                                    <span class="input-group-text">Qty:</span>
+                                    <input type="number" class="form-control" id="Kiss" min="0" max="10" value="0" onchange="calculateTotal()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Total Section -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <div class="row text-center">
+                            <div class="col-md-6">
+                                <h5 class="text-muted">Total Items</h5>
+                                <h3 class="text-primary" id="totalItems">0</h3>
+                            </div>
+                            <div class="col-md-6">
+                                <h5 class="text-muted">Total Price</h5>
+                                <h3 class="text-success" id="totalPrice">₱0.00</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Payment Section -->
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h5 class="card-title">Payment</h5>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="payment" class="form-label">Payment Amount</label>
+                                <div class="input-group">
+                                    <span class="input-group-text">₱</span>
+                                    <input type="number" class="form-control" id="payment" step="0.01" min="0" onchange="checkPayment()">
+                                </div>
+                            </div>
+                            <div class="col-md-6 d-flex align-items-end">
+                                <div id="paymentStatus" class="w-100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Button -->
+                <div class="text-center mb-4">
+                    <button class="btn btn-primary btn-lg" onclick="placeOrder()" id="orderBtn" disabled>
+                        Place Order
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+         </div>
+         <!--RECEIPT -->
+        <div id="result" class="mt-4"></div>
+    </div>
+
+   <script>
+    const prices = {
+        Manginasal: 10,
+        Kobi: 15,
+        Kiss: 25
+    };
+// calculate the total price 
+    function calculateTotal() {
+        let totalItems = 0;
+        let totalPrice = 0;
+
+        for (let item in prices) {
+            const element = document.getElementById(item);
+            const quantity = parseInt(element ? element.value : 0) || 0;
+            totalItems += quantity;
+            totalPrice += quantity * prices[item];
+        }
+
+        document.getElementById('totalItems').textContent = totalItems;
+        document.getElementById('totalPrice').textContent = totalPrice.toFixed(2);
+
+        checkPayment();
+    }
+//checking the payment of the user
+    function checkPayment() {
+        const totalPrice = parseFloat(document.getElementById('totalPrice').textContent);
+        const payment = parseFloat(document.getElementById('payment').value) || 0;
+        const statusDiv = document.getElementById('paymentStatus');
+        const orderBtn = document.getElementById('orderBtn');
+
+        if (totalPrice === 0) {
+            statusDiv.innerHTML = '';
+            orderBtn.disabled = true;
+            return;
+        }
+
+        if (payment === 0) {
+            statusDiv.innerHTML = '<div class="alert alert-warning mb-0">Please enter payment amount</div>';
+            orderBtn.disabled = true;
+        } else if (payment < totalPrice) {
+            const shortage = totalPrice - payment;
+            statusDiv.innerHTML = `<div class="alert alert-danger mb-0">Insufficient payment! You need ₱${shortage.toFixed(2)} more</div>`;
+            orderBtn.disabled = true;
+        } else {
+            const change = payment - totalPrice;
+            statusDiv.innerHTML = `<div class="alert alert-success mb-0">Payment sufficient! Change: ₱${change.toFixed(2)}</div>`;
+            orderBtn.disabled = false;
+        }
+    }
+
+    function placeOrder() {
+        const payment = parseFloat(document.getElementById('payment').value);
+        const totalPrice = parseFloat(document.getElementById('totalPrice').textContent);
+        const change = payment - totalPrice;
+
+        //  text receipt
+        let receipt = `
+            <div class="card p-3 mt-3">
+                <h5 class="text-center text-primary mb-3">Receipt</h5>
+                <p><strong>Date:</strong> ${new Date().toLocaleString()}</p>
+                <hr>
+        `;
+
+        for (let item in prices) {
+            const quantity = parseInt(document.getElementById(item).value) || 0;
+            if (quantity > 0) {
+                const itemTotal = prices[item] * quantity;
+                receipt += `<p>${item} x ${quantity} = ₱${itemTotal.toFixed(2)}</p>`;
+            }
+        }
+
+        receipt += `
+                <hr>
+                <p><strong>Total Price:</strong> ₱${totalPrice.toFixed(2)}</p>
+                <p><strong>Payment:</strong> ₱${payment.toFixed(2)}</p>
+                <p><strong>Change:</strong> ₱${change.toFixed(2)}</p>
+                <hr>
+                <p class="text-center text-success mb-0">Thank you for buying!</p>
+            </div>
+        `;
+
+        document.getElementById('result').innerHTML = receipt;
+    }
+</script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
